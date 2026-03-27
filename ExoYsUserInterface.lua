@@ -35,7 +35,7 @@ local moduleList = {
 	"statusPanel",
 	"unitFrames",
 	"widgets",
-	"worldMap",
+	--"worldMap",
 }
 
 local function CallForEachModules( funcName, param)

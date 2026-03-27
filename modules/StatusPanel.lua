@@ -133,11 +133,11 @@ function Status.CreateGui()
   offsetX = offsetX - 110
   local endeavor = CreateInfo(name.."Endeavor", offsetX, "/esoui/art/currency/currency_seals_of_endeavor_64.dds", 25, 5)
   local function OnEndeavorUpdate()
-    local dailyDone = GetNumTimedActivitiesCompleted(TIMED_ACTIVITY_TYPE_DAILY)
-    local dailyLimit = GetTimedActivityTypeLimit(TIMED_ACTIVITY_TYPE_DAILY)
-    local weeklyDone = GetNumTimedActivitiesCompleted(TIMED_ACTIVITY_TYPE_WEEKLY)
-    local weeklyLimit = GetTimedActivityTypeLimit(TIMED_ACTIVITY_TYPE_WEEKLY)
-    endeavor:SetText( zo_strformat("<<1>>/<<2>> - <<3>>/<<4>>", dailyDone, dailyLimit, weeklyDone, weeklyLimit) )
+    --local dailyDone = GetNumTimedActivitiesCompleted(TIMED_ACTIVITY_TYPE_DAILY)
+    --local dailyLimit = GetTimedActivityTypeLimit(TIMED_ACTIVITY_TYPE_DAILY)
+    --local weeklyDone = GetNumTimedActivitiesCompleted(TIMED_ACTIVITY_TYPE_WEEKLY)
+    --local weeklyLimit = GetTimedActivityTypeLimit(TIMED_ACTIVITY_TYPE_WEEKLY)
+    --endeavor:SetText( zo_strformat("<<1>>/<<2>> - <<3>>/<<4>>", dailyDone, dailyLimit, weeklyDone, weeklyLimit) )
   end
   Status.endeavorUpdate = OnEndeavorUpdate
   EM:RegisterForEvent(name.."EndeavorProgress", EVENT_TIMED_ACTIVITY_PROGRESS_UPDATED, OnEndeavorUpdate)
