@@ -71,9 +71,9 @@ function Status.CreateGui()
 
   local back = WM:CreateControl(name.."Back", ctrl, CT_BACKDROP)
   back:ClearAnchors()
-  back:SetAnchor(CENTER, ctrl, CENTER, -70, 0)
-  back:SetDimensions(930,40)
-  back:SetCenterColor(0,0,0,0.8)
+  back:SetAnchor(CENTER, ctrl, CENTER, 0, 0)
+  back:SetDimensions(880,40)
+  back:SetCenterColor(0,0,0,0.5)
   back:SetEdgeColor(0,0,0,1)
   back:SetEdgeTexture(nil, 2,2,2)
 
@@ -121,32 +121,39 @@ function Status.CreateGui()
   EM:RegisterForEvent( name.."BankUpdate",  EVENT_INVENTORY_SINGLE_SLOT_UPDATE, UpdateBankSlots)
   EM:AddFilterForEvent( name.."BankUpdate", EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_BAG_ID, BAG_BANK)
 
-
-  offsetX = offsetX - 80
-  local crystals = CreateInfo(name.."Crystals", offsetX, "/esoui/art/currency/icon_seedcrystal.dds", 25, 5)
-  crystals:SetText( GetCurrencyAmount(CURT_CHAOTIC_CREATIA, CURRENCY_LOCATION_ACCOUNT ) )
-
   offsetX = offsetX - 75
   local keys = CreateInfo(name.."Keys", offsetX, "/esoui/art/icons/undaunted_gold_key_01.dds", 25, 5)
   keys:SetText( Lib.GetFormattedCurrency(GetCurrencyAmount(CURT_UNDAUNTED_KEYS, CURRENCY_LOCATION_ACCOUNT ) ) )
 
-  offsetX = offsetX - 110
-  local endeavor = CreateInfo(name.."Endeavor", offsetX, "/esoui/art/currency/currency_seals_of_endeavor_64.dds", 25, 5)
-  local function OnEndeavorUpdate()
+  offsetX = offsetX - 85
+  local crystals = CreateInfo(name.."Crystals", offsetX, "/esoui/art/currency/icon_seedcrystal.dds", 25, 5)
+  crystals:SetText( GetCurrencyAmount(CURT_CHAOTIC_CREATIA, CURRENCY_LOCATION_ACCOUNT ) )
+
+  offsetX = offsetX - 85
+  local tradeBar = CreateInfo(name.."TradeBar", offsetX, "/esoui/art/icons/u49_tt_tradebars.dds", 25, 5) 
+  tradeBar:SetText( GetCurrencyAmount(CURT_TRADE_BARS, CURRENCY_LOCATION_ACCOUNT ) )
+
+  
+ -- offsetX = offsetX - 110
+ -- local endeavor = CreateInfo(name.."Endeavor", offsetX, "/esoui/art/currency/currency_seals_of_endeavor_64.dds", 25, 5)
+ -- local function OnEndeavorUpdate()
     --local dailyDone = GetNumTimedActivitiesCompleted(TIMED_ACTIVITY_TYPE_DAILY)
     --local dailyLimit = GetTimedActivityTypeLimit(TIMED_ACTIVITY_TYPE_DAILY)
     --local weeklyDone = GetNumTimedActivitiesCompleted(TIMED_ACTIVITY_TYPE_WEEKLY)
     --local weeklyLimit = GetTimedActivityTypeLimit(TIMED_ACTIVITY_TYPE_WEEKLY)
     --endeavor:SetText( zo_strformat("<<1>>/<<2>> - <<3>>/<<4>>", dailyDone, dailyLimit, weeklyDone, weeklyLimit) )
-  end
-  Status.endeavorUpdate = OnEndeavorUpdate
-  EM:RegisterForEvent(name.."EndeavorProgress", EVENT_TIMED_ACTIVITY_PROGRESS_UPDATED, OnEndeavorUpdate)
-  EM:RegisterForEvent(name.."EndeavorReset", EVENT_TIMED_ACTIVITY_SYSTEM_STATUS_UPDATED, OnEndeavorUpdate)
+ -- end
+  --Status.endeavorUpdate = OnEndeavorUpdate
+  --EM:RegisterForEvent(name.."EndeavorProgress", EVENT_TIMED_ACTIVITY_PROGRESS_UPDATED, OnEndeavorUpdate)
+  --EM:RegisterForEvent(name.."EndeavorReset", EVENT_TIMED_ACTIVITY_SYSTEM_STATUS_UPDATED, OnEndeavorUpdate)
 
-  offsetX = offsetX - 60
-  local eventTicket = CreateInfo(name.."EventTickets", offsetX, "/esoui/art/currency/currency_eventticket.dds", 30)
-  eventTicket:SetText( GetCurrencyAmount(CURT_EVENT_TICKETS, CURRENCY_LOCATION_ACCOUNT ) )
-
+  --offsetX = offsetX - 60
+ -- local eventTicket = CreateInfo(name.."EventTickets", offsetX, "/esoui/art/currency/currency_eventticket.dds", 30)
+  --eventTicket:SetText( GetCurrencyAmount(CURT_EVENT_TICKETS, CURRENCY_LOCATION_ACCOUNT ) )
+  
+  --GetCurrencyAmount(CurrencyType currencyType, CurrencyLocation currencyLocation) 
+  --GetMaxPossibleCurrency(CurrencyType currencyType, CurrencyLocation currencyLocation) 
+  --/script d(GetMaxPossibleCurrency(CURT_CHAOTIC_CREATIA, CURRENCY_LOCATION_ACCOUNT))
   -- right side
   offsetX = 0
 
@@ -171,7 +178,7 @@ function Status.CreateGui()
   local alliance = CreateInfo(name.."Alliance", offsetX, "esoui/art/icons/icon_alliancepoints.dds", 30, 5)
   alliance:SetText( Lib.GetFormattedCurrency(GetCurrencyAmount(CURT_ALLIANCE_POINTS, CURRENCY_LOCATION_CHARACTER ) ) )
 
-  offsetX = offsetX + 90
+  offsetX = offsetX + 108
   local location = CreateInfo(name.."Location", offsetX, "esoui/art/mappins/battlegrounds_mobilecapturepoint_pin_neutral_c.dds", 30)
   local function SetLocationString()
     local output = ""
@@ -192,8 +199,8 @@ function Status.CreateGui()
   -- Currency Update
   local function OnCurrencyUpdate(event, currencyType, currencyLocation, newAmount, oldAmount, reason)
     if currencyLocation == CURRENCY_LOCATION_ACCOUNT then
-      if currencyType == CURT_EVENT_TICKETS then
-        eventTicket:SetText( newAmount )
+      if currencyType == CURT_TRADE_BARS then
+        tradeBar:SetText( newAmount )
       elseif currencyType == CURT_CHAOTIC_CREATIA then
         crystals:SetText( newAmount )
       elseif currencyType == CURT_UNDAUNTED_KEYS then
@@ -211,3 +218,6 @@ function Status.CreateGui()
 
   return {clock = clock, latency = latency, latencyIcon = latencyIcon, frames = frames, framesIcon= framesIcon}
 end
+
+
+-- telvar: esoui/art/hud/telvar_meter_currency
