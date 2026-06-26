@@ -370,6 +370,18 @@ end
 --[[ ------------------------------- ]]
 --[[ -- CP Slotable Visualization -- ]]
 --[[ ------------------------------- ]]
+--[[
+GetNumChampionDisciplines() --> 3
+*disciplineIndex (1=Warfare, 2=Fitness; 3=Craft)
+GetChampionDisciplineName(number disciplineIndex)
+
+GetNumChampionDisciplineSkills(disciplineIndex)
+
+GetChamptionSkillId(disciplinInde, skillIndex) --> skillId
+GetChampionSkillName(skillId)
+GetChamptionSkillDescription(skillId)
+GetChampionSkillJumpPoints(skillId)
+]]
 
 function Display.CreateChampionSlotableIndicator(name, parent, discipline, index, offsetX, line )
   local function GetCpSlotableTooltip(index, control)

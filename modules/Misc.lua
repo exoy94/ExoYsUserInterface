@@ -10,8 +10,8 @@ function Misc.Initialize()
   Misc.name = ExoyUI.name.."Misc"
 
   Misc.SearchForItemOnTTCWebsite()
-  Misc.InitiateCpSlotableChangeCooldown()
-  Misc.SoundOnKillingBlow()
+  --Misc.InitiateCpSlotableChangeCooldown()
+  --Misc.SoundOnKillingBlow()
   Misc.AutoBindItems()
 
   Misc.CreateDisplayTab()
@@ -45,7 +45,7 @@ function Misc.OnPlayerActivated()
 --  Misc.UpdateCpSlotableIndicator()
 --  Misc.UpdateUnspentCpPoints()
   Misc.UpdateCollectionProgress()
-  Misc.FixVisuals()
+  --Misc.FixVisuals()
 end
 
 

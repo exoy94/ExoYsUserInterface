@@ -308,6 +308,7 @@ function Chat.ApplySettings()
         CHAT_CATEGORY_GUILD_4,
         CHAT_CATEGORY_GUILD_5,
         CHAT_CATEGORY_EMOTE,
+        --CHAT_CATEGORY_SYSTEM, ---@ToDo for console
       },
     },
     [2] = {
