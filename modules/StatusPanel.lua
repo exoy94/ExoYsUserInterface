@@ -63,6 +63,10 @@ function Status.CreateGui()
   win:SetDimensions( 200 , 40 )
   win:SetHidden(false)
 
+  --local frag = ZO_HUDFadeSceneFragment:New( win )
+  --HUD_UI_SCENE:AddFragment( frag )
+  --HUD_SCENE:AddFragment( frag )
+
   local ctrl = WM:CreateControl(name.."Control", win, CT_CONTROL )
   ctrl:ClearAnchors()
   ctrl:SetAnchor(CENTER , win, CENTER, 0, 0 )

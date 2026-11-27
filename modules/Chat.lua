@@ -228,7 +228,7 @@ end
 
 function Chat.AutoGroupInvite(event, channelType, senderName, message, isCustomerService, senderDisplayName)
   if channelType == CHAT_CHANNEL_WHISPER_SENT then return end -- to prevent invite when I send the string to someone via wisper
-  if message == "+lbnl" then
+  if message == "+idkwhereiamgoing" then
     GroupInviteByName(senderName)
   end
 end

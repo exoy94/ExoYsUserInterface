@@ -50,12 +50,12 @@ function SmartCast.IsOverwriteActive()
 end
 
 local doNotTaunt = {
-  "Target Skeleton, Humanoid",
+  --"Target Skeleton, Humanoid",
   --"Oaxiltso",
-  "Flame-Herald Bahsei",
-  "Xalvakka",
-  "Vigil Statue",
-  "Nahviintaas",
+  --"Flame-Herald Bahsei",
+  --"Xalvakka",
+  --"Vigil Statue",
+  --"Nahviintaas",
   --"Forgotten Archer",
 }
 

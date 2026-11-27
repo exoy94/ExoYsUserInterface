@@ -20,7 +20,7 @@ function UnitFrames.Initialize()
 end
 
 function UnitFrames.CreateUnitBar( name, parent, info)
-  local barHeight = 29
+  local barHeight = 35
   local barWidth = 240
 
   local ctrl = WM:CreateControl(name.."Control", parent, CT_CONTROL)
@@ -50,7 +50,7 @@ local function CreateLabel(power, parent)
   label:ClearAnchors()
   label:SetAnchor(CENTER, parent, CENTER, 0, 0)
   label:SetColor(1,1,1,1)
-  label:SetFont( Lib.GetFont() )
+  label:SetFont( Lib.GetFont(27) )
   local current, max, effMax = GetUnitPower("player", power)
   local text = string.format( "%.1f k", current/1000)
   label:SetText(text)
@@ -83,8 +83,8 @@ function UnitFrames.InitializePlayerFrame()
 
   local resources = {
     [POWERTYPE_HEALTH] =  {y=0, color = {0.8,0,0,1} },
-    [POWERTYPE_MAGICKA] = {y=30,  color = {0,0,0.8,1} },
-    [POWERTYPE_STAMINA] = {y=60, color = {0,0.8,0,1} },
+    [POWERTYPE_MAGICKA] = {y=36,  color = {0,0,0.8,1} },
+    [POWERTYPE_STAMINA] = {y=72, color = {0,0.8,0,1} },
   }
 
   for powerType, data in pairs(resources) do
@@ -162,7 +162,7 @@ function UnitFrames.InitializeShield()
   label:ClearAnchors()
   label:SetAnchor(TOPLEFT, UnitFrames.player.win, TOPLEFT, 70, -30)
   label:SetColor(1,1,1,1)
-  label:SetFont( Lib.GetFont(24) )
+  label:SetFont( Lib.GetFont(27) )
 
   local function OnShieldUpdate(unitAttributeVisual, value, maxValue)
     if unitAttributeVisual == ATTRIBUTE_VISUAL_POWER_SHIELDING then

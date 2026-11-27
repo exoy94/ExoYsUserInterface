@@ -115,22 +115,22 @@ end
 
 local defaultPanels = {
     -- panel = {anchorChild, anchorParent, offsetX, offsetY}
-    [ZO_ActiveCombatTipsTip] = {CENTER, CENTER, 0, 0},
-    [ZO_AlertTextNotification] = {TOP, TOP, 0, 300},
+    --[ZO_ActiveCombatTipsTip] = {CENTER, CENTER, 0, 0},
+    --[ZO_AlertTextNotification] = {TOP, TOP, 0, 300},
     [ZO_MainMenuCategoryBar] = {TOP, TOP, -100, 60},
-    [ZO_CompassCenterOverPinLabel] = {TOP, TOP,  0, 70},
+    --[ZO_CompassCenterOverPinLabel] = {TOP, TOP,  0, 70},
     [ZO_InstanceKickWarning_AliveContainer] = {CENTER, CENTER, 0, 0},
     [ZO_InstanceKickWarning_DeadContainer] = {CENTER, CENTER, 0, 0},
     [ZO_LootHistoryControl_Keyboard] = {BOTTOMRIGHT, BOTTOMRIGHT, -35, -355}, -- -415, -18
-    [ZO_ActionBar1] = {TOP, TOP, 0, 1125},
-    [ZO_PlayerToPlayerAreaPromptContainer] = {BOTTOM, BOTTOM, 0, -100},
-    [ZO_SynergyTopLevelContainer] = {TOP, TOP, 0, 950},
+    --[ZO_ActionBar1] = {TOP, TOP, 0, 1125},
+    [ZO_PlayerToPlayerAreaPromptContainer] = {BOTTOM, BOTTOM, 0, -75},
+    --[ZO_SynergyTopLevelContainer] = {TOP, TOP, 0, 950},
     [ZO_ObjectiveCaptureMeter] = { TOP, TOP, 0, 500 },
-    [ZO_BuffDebuffTopLevelSelfContainerContainer1] = {TOP, TOP, 0, 920},
-    [ZO_HUDInfamyMeter] = {BOTTOMRIGHT, BOTTOMRIGHT, -400,0},
+    --[ZO_BuffDebuffTopLevelSelfContainerContainer1] = {TOP, TOP, 0, 920},
+    --[ZO_HUDInfamyMeter] = {BOTTOMRIGHT, BOTTOMRIGHT, -400,0},
     [ZO_ChampionPerksActionBar] = {TOP, TOP, 0, 60},
-    [ZO_HUDTelvarMeter] = {BOTTOMRIGHT, BOTTOMRIGHT, -400,0},
-    [ZO_RamTopLevel] = {BOTTOMRIGHT, BOTTOMRIGHT, -800,0},
+    --[ZO_HUDTelvarMeter] = {BOTTOMRIGHT, BOTTOMRIGHT, -400,0},
+    --[ZO_RamTopLevel] = {BOTTOMRIGHT, BOTTOMRIGHT, -800,0},
     --ZO_TopBarBackground
 }
 

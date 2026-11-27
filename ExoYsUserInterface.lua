@@ -41,7 +41,7 @@ local moduleList = {
 local function CallForEachModules( funcName, param)
 	local r = {}
 	for _,moduleName in ipairs(moduleList) do
-		r[moduleName] = Lib.CallFunc( ExoyUI[moduleName][funcName], param )
+		r[moduleName] = Lib.SecureCall( ExoyUI[moduleName][funcName], param )
 	end
 	return r
 end
@@ -68,7 +68,7 @@ end
 local function CallForEachModules( funcName, param)
 	local r = {}
 	for _,moduleName in ipairs(moduleList) do
-		r[moduleName] = Lib.CallFunc( ExoyUI[moduleName][funcName], param )
+		r[moduleName] = Lib.SecureCall( ExoyUI[moduleName][funcName], param )
 	end
 	return r
 end
