@@ -126,15 +126,15 @@ end
 
 function Chat.Debug( ... )
   --if not ExoY.store.chat.debug then return end --TODO better solution
-  Output("00FF00", ...)
+  Output("green", ...)
 end
 
 function Chat.Warning( ... )
-  Output("FF8800", ...)
+  Output("orange", ...)
 end
 
 function Chat.Error( ... )
-  Output("FF0000", ...)
+  Output("red", ...)
 end
 
 function Chat.Divider( length )
@@ -164,7 +164,7 @@ function Chat.TimeStringFormatter( showSeconds )
 end
 
 local function GetChatTimeString( hideSeconds )
-  return Lib.ColorString( zo_strformat("[<<1>>]", Lib.GetTimeString(hideSeconds)), "8F8F8F")
+  return Lib.ColorString( zo_strformat("[<<1>>]", Lib.GetTimeString(hideSeconds)), "gray")
 end
 
 function Chat.MessageFormatter(channelId, senderName, message, isCustomerService, senderDisplayName)
@@ -191,7 +191,7 @@ function Chat.MessageFormatter(channelId, senderName, message, isCustomerService
   -- assemble chatmessage
   --return zo_strformat("<<1>><<2>> <<3>>: <<4>>", Chat.TimeStringFormatter(), channelName, Lib.ColorString(originator, "FFFFFF"), message)
   --if message_counter > 20 then
-      return zo_strformat("<<1>><<2>> <<3>>: <<4>>", GetChatTimeString(true) , channelName, Lib.ColorString(originator, "FFFFFF"), message)
+      return zo_strformat("<<1>><<2>> <<3>>: <<4>>", GetChatTimeString(true) , channelName, Lib.ColorString(originator, "white"), message)
   --elseif message_counter > 10 then
   --  return ""
   --else
@@ -250,7 +250,7 @@ SLASH_COMMANDS["/exoy"] = function(options)
   -- displays all possible commands with description if no additional parameter is given --TODO Design
   if options == "" then
     d( Chat.Divider(10) )
-    d( Lib.ColorString("ExoY", "00FF00").." Chat Commands" )
+    d( Lib.ColorString("ExoY", "green").." Chat Commands" )
     d( Chat.Divider(10) )
     for command, data in pairs(commandList) do
       d( zo_strformat("/exoy <<1>> - <<2>>", command, data[2]) )
