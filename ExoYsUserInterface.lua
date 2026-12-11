@@ -46,31 +46,15 @@ local function CallForEachModules( funcName, param)
 	return r
 end
 
---[[ -------------------- ]]
---[[ -- Initialization -- ]]
---[[ -------------------- ]]
 
-local function Initialize()
-
-	local defaults = CallForEachModules('GetDefaults')
-
-	ExoyUI.store = ZO_SavedVars:NewAccountWide("ExoYSaveVariables", 0, nil, defaults, "Settings")
-
-	CallForEachModules('Initialize')
-
-	Lib.RegisterCombatStart(function() CallForEachModules('OnCombatStart') end)
-	Lib.RegisterCombatEnd(function() CallForEachModules('OnCombatEnd') end)
-	
-	Lib.RegisterForInitialPlayerActivated(function() CallForEachModules('OnInitialPlayerActivated') end) 
-	Lib.RegisterForPlayerActivated(function() CallForEachModules('OnPlayerActivated') end)
+local function OnPlayerActivated()
+	CallForEachModules('OnPlayerActivated')
 end
 
-local function CallForEachModules( funcName, param)
-	local r = {}
-	for _,moduleName in ipairs(moduleList) do
-		r[moduleName] = Lib.SecureCall( ExoyUI[moduleName][funcName], param )
-	end
-	return r
+local function OnInitialPlayerActivated() 
+	EM:UnregisterForEvent("ExoYUI_InitialActivation", EVENT_PLAYER_ACTIVATED)
+	CallForEachModules('OnInitialPlayerActivated')
+	EM:RegisterForEvent("ExoYUI_Activation", EVENT_PLAYER_ACTIVATED, OnPlayerActivated) 
 end
 
 --[[ -------------------- ]]
@@ -85,13 +69,11 @@ local function Initialize()
 
 	CallForEachModules('Initialize')
 
-	Lib.RegisterCombatStart(function() CallForEachModules('OnCombatStart') end)
-	Lib.RegisterCombatEnd(function() CallForEachModules('OnCombatEnd') end)
+	Lib.RegisterForEvent("CombatStart", "ExoYUI", function() CallForEachModules('OnCombatStart') end )
+	Lib.RegisterForEvent("CombatEnd", "ExoYUI", function() CallForEachModules('OnCombatEnd') end )
 	
-	Lib.RegisterForInitialPlayerActivated(function() CallForEachModules('OnInitialPlayerActivated') end) 
-	Lib.RegisterForPlayerActivated(function() CallForEachModules('OnPlayerActivated') end)
+	EM:RegisterForEvent("ExoYUI_InitialActivation", EVENT_PLAYER_ACTIVATED, OnInitialPlayerActivated)
 end
-
 
 local function OnAddOnLoaded(event, addonName)
   if addonName == ExoyUI.name then

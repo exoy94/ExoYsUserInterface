@@ -146,5 +146,22 @@ function Widgets.SetupDisplayHeaderInfo()
     esologIndicator:SetHidden( not IsEncounterLogEnabled() )
     return false
   end)
+  
+  --ZO_PostHook("CanExitInstanceImmediately", function()
+   -- d("CanExitInstanceImmediately")
+   -- SHARED_INFORMATION_AREA:SetHidden(INSTANCE_KICK_WARNING_ALIVE, true)
+  --end)
+
+  ZO_PostHook("ExitInstanceImmediately", function()
+    d("ExitInstanceImmediately")
+  end)
+
+  ZO_PostHook("GetInstanceKickReason", function()
+    d("GetInstanceKickReason")
+  end)
+
+  ZO_PostHook("GetInstanceKickTime", function()
+    d("GetInstanceKickTime")
+  end)
 
 end
