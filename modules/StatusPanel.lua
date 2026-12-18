@@ -6,6 +6,28 @@ local Lib = LibExoYsUtilities
 local EM = GetEventManager()
 local WM = GetWindowManager()
 
+local function GetFormattedNumber( value, format )
+  format = format or {}
+  format.factor = format.factor or 1
+  local formatStr = zo_strformat("%s%.<<1>>f%s", format.decimal or 0)
+  return string.format(formatStr, format.prefix or "", value*format.factor, format.suffix or "")
+end
+
+local function GetFormattedCurrency( amount )
+  local suffixList = {[3] = "k", [6] = "m"}
+  local format = {}
+  for i=3,6,3 do
+    if amount >= 10^i then
+      format.factor = 10^(-i)
+      format.suffix = suffixList[i]
+      format.decimal = math.floor(i/6)
+    end
+  end
+  return GetFormattedNumber( amount, format )
+end
+
+
+
 function Status.Initialize()
   Status.name = ExoyUI.name.."StatusPanel"
   Status.gui = Status.CreateGui()
@@ -127,7 +149,7 @@ function Status.CreateGui()
 
   offsetX = offsetX - 75
   local keys = CreateInfo(name.."Keys", offsetX, "/esoui/art/icons/undaunted_gold_key_01.dds", 25, 5)
-  keys:SetText( Lib.GetFormattedCurrency(GetCurrencyAmount(CURT_UNDAUNTED_KEYS, CURRENCY_LOCATION_ACCOUNT ) ) )
+  keys:SetText( GetFormattedCurrency(GetCurrencyAmount(CURT_UNDAUNTED_KEYS, CURRENCY_LOCATION_ACCOUNT ) ) )
 
   offsetX = offsetX - 85
   local crystals = CreateInfo(name.."Crystals", offsetX, "/esoui/art/currency/icon_seedcrystal.dds", 25, 5)
@@ -176,11 +198,11 @@ function Status.CreateGui()
 
   offsetX = offsetX + 75
   local gold = CreateInfo(name.."Gold", offsetX, "esoui/art/loot/icon_goldcoin_pressed.dds", 30)
-  gold:SetText( Lib.GetFormattedCurrency(GetCurrencyAmount(CURT_MONEY, CURRENCY_LOCATION_CHARACTER ) ) )
+  gold:SetText( GetFormattedCurrency(GetCurrencyAmount(CURT_MONEY, CURRENCY_LOCATION_CHARACTER ) ) )
 
   offsetX = offsetX + 90
   local alliance = CreateInfo(name.."Alliance", offsetX, "esoui/art/icons/icon_alliancepoints.dds", 30, 5)
-  alliance:SetText( Lib.GetFormattedCurrency(GetCurrencyAmount(CURT_ALLIANCE_POINTS, CURRENCY_LOCATION_CHARACTER ) ) )
+  alliance:SetText( GetFormattedCurrency(GetCurrencyAmount(CURT_ALLIANCE_POINTS, CURRENCY_LOCATION_CHARACTER ) ) )
 
   offsetX = offsetX + 108
   local location = CreateInfo(name.."Location", offsetX, "esoui/art/mappins/battlegrounds_mobilecapturepoint_pin_neutral_c.dds", 30)
@@ -208,13 +230,13 @@ function Status.CreateGui()
       elseif currencyType == CURT_CHAOTIC_CREATIA then
         crystals:SetText( newAmount )
       elseif currencyType == CURT_UNDAUNTED_KEYS then
-        keys:SetText( Lib.GetFormattedCurrency(newAmount) )
+        keys:SetText( GetFormattedCurrency(newAmount) )
       end
     elseif currencyLocation == CURRENCY_LOCATION_CHARACTER then
       if currencyType == CURT_MONEY then
-        gold:SetText( Lib.GetFormattedCurrency(newAmount) )
+        gold:SetText( GetFormattedCurrency(newAmount) )
       elseif currencyType == CURT_ALLIANCE_POINTS then
-        alliance:SetText( Lib.GetFormattedCurrency(newAmount) )
+        alliance:SetText( GetFormattedCurrency(newAmount) )
       end
     end
   end
